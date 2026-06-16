@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The Chicken Company Ujjain</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#ff6b00;
+--secondary:#ff8c00;
+--dark:#070707;
+--card:#111111;
+--light:#ffffff;
+--gray:#a4a4a4;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--dark);
+color:white;
+overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:var(--primary);
+border-radius:20px;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 8%;
+
+background:rgba(0,0,0,.75);
+backdrop-filter:blur(15px);
+
+border-bottom:1px solid rgba(255,107,0,.15);
+}
+
+.logo{
+font-size:30px;
+font-weight:900;
+color:var(--primary);
+letter-spacing:1px;
+}
+
+.logo span{
+color:white;
+}
+
+.nav-links{
+display:flex;
+gap:35px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.3s;
+position:relative;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+bottom:-6px;
+left:0;
+width:0%;
+height:2px;
+background:var(--primary);
+transition:.3s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+
+display:flex;
+align-items:center;
+
+padding:0 8%;
+
+background:
+linear-gradient(
+rgba(0,0,0,.75),
+rgba(0,0,0,.85)
+),
+
+url('https://images.unsplash.com/photo-1562967916-eb82221dfb92?q=80&w=1800');
+
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.hero-content{
+max-width:700px;
+}
+
+.tag{
+display:inline-block;
+
+padding:10px 18px;
+
+background:rgba(255,107,0,.15);
+
+border:1px solid rgba(255,107,0,.3);
+
+border-radius:40px;
+
+margin-bottom:25px;
+
+color:var(--primary);
+
+font-size:14px;
+font-weight:700;
+}
+
+.hero h1{
+font-size:85px;
+line-height:1;
+font-weight:900;
+margin-bottom:25px;
+}
+
+.hero h1 span{
+color:var(--primary);
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+color:#d7d7d7;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 34px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:700;
+text-decoration:none;
+transition:.4s;
+}
+
+.btn-primary{
+background:var(--primary);
+color:white;
+}
+
+.btn-primary:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 30px rgba(255,107,0,.4);
+}
+
+.btn-outline{
+border:2px solid var(--primary);
+background:transparent;
+color:white;
+}
+
+.btn-outline:hover{
+background:var(--primary);
+}
+
+/* FLOATING INFO CARD */
+
+.hero-card{
+
+position:absolute;
+
+right:8%;
+bottom:80px;
+
+width:340px;
+
+background:rgba(17,17,17,.9);
+
+backdrop-filter:blur(10px);
+
+border-radius:25px;
+
+padding:25px;
+
+border:1px solid rgba(255,107,0,.2);
+
+box-shadow:0 20px 50px rgba(0,0,0,.4);
+
+}
+
+.hero-card h3{
+margin-bottom:18px;
+color:var(--primary);
+}
+
+.info-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:12px;
+font-size:14px;
+}
+
+.info-row span:first-child{
+color:#bdbdbd;
+}
+
+/* SECTION */
+
+.section{
+padding:110px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-title h2{
+font-size:55px;
+font-weight:900;
+}
+
+.section-title span{
+color:var(--primary);
+}
+
+.section-title p{
+color:#bdbdbd;
+margin-top:15px;
+}
+
+/* FEATURES */
+
+.features{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.feature-box{
+background:#111;
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+border:1px solid rgba(255,107,0,.12);
+
+transition:.4s;
+}
+
+.feature-box:hover{
+transform:translateY(-10px);
+border-color:var(--primary);
+}
+
+.feature-icon{
+font-size:45px;
+margin-bottom:20px;
+}
+
+.feature-box h3{
+margin-bottom:10px;
+}
+
+.feature-box p{
+color:#bdbdbd;
+font-size:14px;
+line-height:1.7;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-top:80px;
+}
+
+.stat{
+text-align:center;
+}
+
+.stat h3{
+font-size:55px;
+color:var(--primary);
+font-weight:900;
+}
+
+.stat p{
+color:#c8c8c8;
+}
+
+/* FEATURED BUCKET */
+
+.bucket-section{
+margin-top:80px;
+
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.bucket-section img{
+width:100%;
+border-radius:30px;
+}
+
+.bucket-content h2{
+font-size:55px;
+line-height:1.1;
+margin-bottom:25px;
+}
+
+.bucket-content h2 span{
+color:var(--primary);
+}
+
+.bucket-content p{
+line-height:1.9;
+color:#cfcfcf;
+margin-bottom:25px;
+}
+
+.price-tag{
+font-size:48px;
+font-weight:900;
+color:var(--primary);
+margin-bottom:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.features{
+grid-template-columns:repeat(2,1fr);
+}
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.bucket-section{
+grid-template-columns:1fr;
+}
+
+.hero-card{
+display:none;
+}
+
+.hero h1{
+font-size:65px;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero{
+text-align:center;
+justify-content:center;
+}
+
+.hero-content{
+max-width:100%;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.features{
+grid-template-columns:1fr;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.nav-links{
+display:none;
+}
+
+.section-title h2{
+font-size:38px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+🐔 TCC <span>UJJAIN</span>
+</div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#special">Special</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="tag">
+🔥 UJJAIN'S FAVORITE CHICKEN DESTINATION
+</div>
+
+<h1>
+CRISPY.<br>
+JUICY.<br>
+<span>UNFORGETTABLE.</span>
+</h1>
+
+<p>
+From crunchy fried chicken buckets to loaded burgers,
+wraps, pizzas and shakes — experience flavor that keeps
+you coming back for more.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn btn-primary">
+Explore Menu
+</a>
+
+<a href="tel:07343552804" class="btn btn-outline">
+Call Now
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<h3>Restaurant Info</h3>
+
+<div class="info-row">
+<span>Rating</span>
+<span>⭐ 4.8/5</span>
+</div>
+
+<div class="info-row">
+<span>Location</span>
+<span>Ujjain</span>
+</div>
+
+<div class="info-row">
+<span>Phone</span>
+<span>07343552804</span>
+</div>
+
+<div class="info-row">
+<span>Delivery</span>
+<span>Available</span>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="special">
+
+<div class="section-title">
+
+<h2>
+Why Choose <span>The Chicken Company</span>
+</h2>
+
+<p>
+Fresh Ingredients • Crispy Chicken • Fast Service
+</p>
+
+</div>
+
+<div class="features">
+
+<div class="feature-box">
+<div class="feature-icon">🍗</div>
+<h3>Fresh Chicken</h3>
+<p>Premium quality chicken prepared fresh every day.</p>
+</div>
+
+<div class="feature-box">
+<div class="feature-icon">⚡</div>
+<h3>Fast Service</h3>
+<p>Quick preparation and delivery for every order.</p>
+</div>
+
+<div class="feature-box">
+<div class="feature-icon">🔥</div>
+<h3>Secret Recipe</h3>
+<p>Special spices and signature seasoning blend.</p>
+</div>
+
+<div class="feature-box">
+<div class="feature-icon">🥤</div>
+<h3>Complete Meals</h3>
+<p>Burgers, wraps, pizzas, buckets and beverages.</p>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h3>15K+</h3>
+<p>Orders Served</p>
+</div>
+
+<div class="stat">
+<h3>4.8★</h3>
+<p>Customer Rating</p>
+</div>
+
+<div class="stat">
+<h3>50+</h3>
+<p>Menu Items</p>
+</div>
+
+<div class="stat">
+<h3>7 Days</h3>
+<p>Open Weekly</p>
+</div>
+
+</div>
+
+<div class="bucket-section">
+
+<img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?q=80&w=1600">
+
+<div class="bucket-content">
+
+<h2>
+THE LEGENDARY
+<span>CHICKEN BOWL</span>
+</h2>
+
+<p>
+Perfectly seasoned, hand-breaded and fried until golden.
+Our signature bucket is crafted for sharing and loaded
+with the crunch that made us famous.
+</p>
+
+<div class="price-tag">
+Starting ₹399
+</div>
+
+<a href="#menu" class="btn btn-primary">
+View Full Menu
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PART 2 STARTS HERE -->
+<section class="section" id="menu">
+
+<div class="section-title">
+<h2>Explore Our <span>Menu</span></h2>
+<p>Choose from our most loved dishes and combos</p>
+</div>
+
+<div style="max-width:700px;margin:0 auto 40px;">
+<input
+id="searchInput"
+type="text"
+placeholder="Search burgers, chicken, wraps..."
+style="
+width:100%;
+padding:18px;
+background:#111;
+border:1px solid rgba(255,107,0,.15);
+border-radius:60px;
+color:white;
+font-size:16px;
+outline:none;
+">
+</div>
+
+<div class="category-bar">
+
+<button class="cat-btn active" data-filter="all">All</button>
+<button class="cat-btn" data-filter="chicken">Chicken</button>
+<button class="cat-btn" data-filter="burger">Burger</button>
+<button class="cat-btn" data-filter="pizza">Pizza</button>
+<button class="cat-btn" data-filter="wrap">Wraps</button>
+<button class="cat-btn" data-filter="rice">Rice Bowls</button>
+<button class="cat-btn" data-filter="shake">Shakes</button>
+
+</div>
+
+<div class="menu-layout">
+
+<div class="menu-item chicken">
+<div class="menu-left">
+<h3>🔥 Hot & Crispy Chicken</h3>
+<p>4 pieces signature fried chicken</p>
+</div>
+<span>₹149</span>
+</div>
+
+<div class="menu-item chicken">
+<div class="menu-left">
+<h3>Chicken Popcorn</h3>
+<p>Crunchy bite-sized chicken pieces</p>
+</div>
+<span>₹129</span>
+</div>
+
+<div class="menu-item chicken">
+<div class="menu-left">
+<h3>Chicken Wings</h3>
+<p>Spicy crispy wings</p>
+</div>
+<span>₹199</span>
+</div>
+
+<div class="menu-item chicken">
+<div class="menu-left">
+<h3>Chicken Strips</h3>
+<p>Golden crunchy strips</p>
+</div>
+<span>₹169</span>
+</div>
+
+<div class="menu-item chicken">
+<div class="menu-left">
+<h3>Chicken Bucket (6 pcs)</h3>
+<p>Family favorite bucket</p>
+</div>
+<span>₹399</span>
+</div>
+
+<div class="menu-item chicken">
+<div class="menu-left">
+<h3>Chicken Bucket (12 pcs)</h3>
+<p>Perfect for sharing</p>
+</div>
+<span>₹749</span>
+</div>
+
+<div class="menu-item burger">
+<div class="menu-left">
+<h3>Classic Chicken Burger</h3>
+<p>Juicy chicken patty burger</p>
+</div>
+<span>₹139</span>
+</div>
+
+<div class="menu-item burger">
+<div class="menu-left">
+<h3>Zinger Burger</h3>
+<p>Extra crispy chicken burger</p>
+</div>
+<span>₹179</span>
+</div>
+
+<div class="menu-item burger">
+<div class="menu-left">
+<h3>Cheese Chicken Burger</h3>
+<p>Loaded with cheese</p>
+</div>
+<span>₹199</span>
+</div>
+
+<div class="menu-item burger">
+<div class="menu-left">
+<h3>Double Chicken Burger</h3>
+<p>Double patty power</p>
+</div>
+<span>₹229</span>
+</div>
+
+<div class="menu-item pizza">
+<div class="menu-left">
+<h3>Chicken Pizza</h3>
+<p>Classic cheesy pizza</p>
+</div>
+<span>₹249</span>
+</div>
+
+<div class="menu-item pizza">
+<div class="menu-left">
+<h3>BBQ Chicken Pizza</h3>
+<p>Smoky BBQ flavor</p>
+</div>
+<span>₹299</span>
+</div>
+
+<div class="menu-item pizza">
+<div class="menu-left">
+<h3>Chicken Supreme Pizza</h3>
+<p>Loaded toppings</p>
+</div>
+<span>₹349</span>
+</div>
+
+<div class="menu-item wrap">
+<div class="menu-left">
+<h3>Chicken Wrap</h3>
+<p>Grilled chicken wrap</p>
+</div>
+<span>₹159</span>
+</div>
+
+<div class="menu-item wrap">
+<div class="menu-left">
+<h3>Spicy Chicken Roll</h3>
+<p>Hot & spicy wrap</p>
+</div>
+<span>₹149</span>
+</div>
+
+<div class="menu-item rice">
+<div class="menu-left">
+<h3>Chicken Fried Rice</h3>
+<p>Chinese style favorite</p>
+</div>
+<span>₹189</span>
+</div>
+
+<div class="menu-item rice">
+<div class="menu-left">
+<h3>Schezwan Chicken Rice</h3>
+<p>Spicy rice bowl</p>
+</div>
+<span>₹199</span>
+</div>
+
+<div class="menu-item rice">
+<div class="menu-left">
+<h3>Chicken Noodles</h3>
+<p>Stir fried noodles</p>
+</div>
+<span>₹189</span>
+</div>
+
+<div class="menu-item shake">
+<div class="menu-left">
+<h3>Chocolate Shake</h3>
+<p>Rich chocolate delight</p>
+</div>
+<span>₹129</span>
+</div>
+
+<div class="menu-item shake">
+<div class="menu-left">
+<h3>Oreo Shake</h3>
+<p>Cookies & cream</p>
+</div>
+<span>₹149</span>
+</div>
+
+<div class="menu-item shake">
+<div class="menu-left">
+<h3>Strawberry Shake</h3>
+<p>Fresh fruity taste</p>
+</div>
+<span>₹139</span>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="section-title">
+<h2>🔥 Best Seller <span>Combos</span></h2>
+<p>Customer favorites you must try</p>
+</div>
+
+<div class="combo-grid">
+
+<div class="combo-card">
+
+<div class="combo-badge">
+BEST SELLER
+</div>
+
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200">
+
+<div class="combo-content">
+
+<h3>Chicken Burger Combo</h3>
+
+<p>
+Burger + Fries + Pepsi
+</p>
+
+<div class="combo-price">
+₹249
+</div>
+
+</div>
+
+</div>
+
+<div class="combo-card">
+
+<div class="combo-badge">
+POPULAR
+</div>
+
+<img src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?q=80&w=1200">
+
+<div class="combo-content">
+
+<h3>Bucket Combo</h3>
+
+<p>
+6 pcs Chicken + Fries + Coke
+</p>
+
+<div class="combo-price">
+₹499
+</div>
+
+</div>
+
+</div>
+
+<div class="combo-card">
+
+<div class="combo-badge">
+HOT DEAL
+</div>
+
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200">
+
+<div class="combo-content">
+
+<h3>Pizza Meal Combo</h3>
+
+<p>
+Pizza + Garlic Bread + Coke
+</p>
+
+<div class="combo-price">
+₹399
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.category-bar{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:50px;
+}
+
+.cat-btn{
+padding:12px 24px;
+border:none;
+cursor:pointer;
+border-radius:50px;
+background:#111;
+color:white;
+font-weight:700;
+}
+
+.cat-btn.active{
+background:var(--primary);
+}
+
+.menu-layout{
+max-width:1100px;
+margin:auto;
+display:grid;
+gap:15px;
+}
+
+.menu-item{
+background:#111;
+padding:22px 25px;
+border-radius:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+border:1px solid rgba(255,107,0,.08);
+transition:.3s;
+}
+
+.menu-item:hover{
+transform:translateX(8px);
+border-color:var(--primary);
+}
+
+.menu-left h3{
+margin-bottom:6px;
+}
+
+.menu-left p{
+color:#bdbdbd;
+font-size:14px;
+}
+
+.menu-item span{
+font-weight:800;
+font-size:20px;
+color:var(--primary);
+}
+
+.combo-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.combo-card{
+background:#111;
+border-radius:25px;
+overflow:hidden;
+position:relative;
+transition:.4s;
+}
+
+.combo-card:hover{
+transform:translateY(-10px);
+}
+
+.combo-card img{
+width:100%;
+height:260px;
+object-fit:cover;
+}
+
+.combo-content{
+padding:25px;
+}
+
+.combo-price{
+font-size:32px;
+font-weight:900;
+margin-top:15px;
+color:var(--primary);
+}
+
+.combo-badge{
+position:absolute;
+top:15px;
+left:15px;
+background:var(--primary);
+padding:8px 15px;
+border-radius:40px;
+font-size:12px;
+font-weight:800;
+}
+
+@media(max-width:900px){
+
+.combo-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- PART 3 STARTS HERE -->
+<section class="section" id="contact">
+
+<div class="section-title">
+<h2>Visit <span>The Chicken Company</span></h2>
+<p>Fresh chicken, fast service and unforgettable taste.</p>
+</div>
+
+<div class="contact-wrapper">
+
+<div class="contact-card-premium">
+
+<div class="contact-icon">
+📍
+</div>
+
+<h3>Restaurant Address</h3>
+
+<p>
+Shop#14, Res-Comm, C21,<br>
+Nanakheda, Rishi Nagar,<br>
+Ujjain, Madhya Pradesh 456010
+</p>
+
+</div>
+
+<div class="contact-card-premium">
+
+<div class="contact-icon">
+📞
+</div>
+
+<h3>Call Us</h3>
+
+<p>
+07343552804
+</p>
+
+<a href="tel:07343552804" class="contact-btn">
+Call Now
+</a>
+
+</div>
+
+<div class="contact-card-premium">
+
+<div class="contact-icon">
+⏰
+</div>
+
+<h3>Opening Hours</h3>
+
+<p>
+Monday - Sunday<br>
+11:00 AM – 11:00 PM
+</p>
+
+</div>
+
+</div>
+
+<div class="map-container">
+
+<iframe
+src="https://maps.google.com/maps?q=Shop%2014%20C21%20Nanakheda%20Ujjain&t=&z=15&ie=UTF8&iwloc=&output=embed"
+allowfullscreen
+loading="lazy">
+</iframe>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-top">
+
+<div>
+
+<h2>
+🐔 THE CHICKEN COMPANY
+</h2>
+
+<p>
+Crispy Chicken • Burgers • Pizza • Wraps • Rice Bowls • Shakes
+</p>
+
+</div>
+
+<div class="footer-links">
+
+<a href="#home">Home</a>
+<a href="#special">Special</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</div>
+
+<hr>
+
+<div class="footer-bottom">
+
+<p id="copyright">
+© 2025 The Chicken Company Ujjain
+</p>
+
+</div>
+
+</footer>
+
+<a href="tel:07343552804" class="floating-order">
+📞
+</a>
+
+<style>
+
+.contact-wrapper{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-bottom:50px;
+}
+
+.contact-card-premium{
+background:#111;
+padding:40px;
+border-radius:25px;
+text-align:center;
+border:1px solid rgba(255,107,0,.1);
+transition:.4s;
+}
+
+.contact-card-premium:hover{
+transform:translateY(-8px);
+border-color:var(--primary);
+}
+
+.contact-icon{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.contact-card-premium h3{
+margin-bottom:15px;
+}
+
+.contact-card-premium p{
+line-height:1.8;
+color:#cfcfcf;
+}
+
+.contact-btn{
+display:inline-block;
+margin-top:20px;
+padding:12px 24px;
+background:var(--primary);
+border-radius:40px;
+text-decoration:none;
+color:white;
+font-weight:700;
+}
+
+.map-container{
+overflow:hidden;
+border-radius:30px;
+height:500px;
+}
+
+.map-container iframe{
+width:100%;
+height:100%;
+border:none;
+}
+
+footer{
+background:#050505;
+padding:80px 8% 40px;
+margin-top:100px;
+}
+
+.footer-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.footer-top h2{
+color:var(--primary);
+margin-bottom:10px;
+}
+
+.footer-top p{
+color:#bdbdbd;
+}
+
+.footer-links{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.footer-links a{
+text-decoration:none;
+color:white;
+font-weight:600;
+}
+
+footer hr{
+margin:40px 0;
+border:none;
+height:1px;
+background:#222;
+}
+
+.footer-bottom{
+text-align:center;
+color:#a5a5a5;
+}
+
+.floating-order{
+position:fixed;
+bottom:25px;
+right:25px;
+width:70px;
+height:70px;
+border-radius:50%;
+background:var(--primary);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+text-decoration:none;
+box-shadow:0 15px 35px rgba(255,107,0,.4);
+z-index:999;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+@media(max-width:900px){
+
+.contact-wrapper{
+grid-template-columns:1fr;
+}
+
+.footer-top{
+flex-direction:column;
+align-items:flex-start;
+}
+
+}
+
+</style>
+
+<script>
+
+/* SEARCH */
+
+const searchInput =
+document.getElementById("searchInput");
+
+if(searchInput){
+
+searchInput.addEventListener("keyup",()=>{
+
+let value =
+searchInput.value.toLowerCase();
+
+document
+.querySelectorAll(".menu-item")
+.forEach(item=>{
+
+let text =
+item.innerText.toLowerCase();
+
+if(text.includes(value)){
+item.style.display="flex";
+}else{
+item.style.display="none";
+}
+
+});
+
+});
+
+}
+
+/* CATEGORY FILTER */
+
+const filterBtns =
+document.querySelectorAll(".cat-btn");
+
+const menuItems =
+document.querySelectorAll(".menu-item");
+
+filterBtns.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+filterBtns.forEach(b=>
+b.classList.remove("active")
+);
+
+btn.classList.add("active");
+
+const filter =
+btn.dataset.filter;
+
+menuItems.forEach(item=>{
+
+if(filter==="all"){
+
+item.style.display="flex";
+
+}else{
+
+if(item.classList.contains(filter)){
+
+item.style.display="flex";
+
+}else{
+
+item.style.display="none";
+
+}
+
+}
+
+});
+
+});
+
+});
+
+/* REVEAL ANIMATION */
+
+const observer =
+new IntersectionObserver(
+
+(entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.style.opacity="1";
+entry.target.style.transform="translateY(0)";
+
+}
+
+});
+
+},
+
+{
+threshold:.15
+}
+
+);
+
+document
+.querySelectorAll(
+".feature-box,.menu-item,.combo-card,.contact-card-premium,.stat"
+)
+.forEach(el=>{
+
+el.style.opacity="0";
+el.style.transform="translateY(60px)";
+el.style.transition=".8s ease";
+
+observer.observe(el);
+
+});
+
+/* NAV SHADOW */
+
+window.addEventListener("scroll",()=>{
+
+const nav =
+document.querySelector(".navbar");
+
+if(window.scrollY>30){
+
+nav.style.boxShadow =
+"0 15px 40px rgba(0,0,0,.5)";
+
+}else{
+
+nav.style.boxShadow =
+"none";
+
+}
+
+});
+
+/* DYNAMIC YEAR */
+
+const currentYear =
+new Date().getFullYear();
+
+document.getElementById("copyright").innerHTML =
+"© " + currentYear + " The Chicken Company Ujjain";
+
+</script>
+
+</body>
+</html>
